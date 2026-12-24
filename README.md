@@ -1,6 +1,6 @@
 # Denslab
 
-Website for Denslab: websites, graphic design, product design and data automation for small businesses (UMKM). Live at https://dendense.github.io.
+Website for Denslab: websites, graphic design, product design, data automation, AI filmmaking and AI influencers for small businesses (UMKM). Live at https://dendense.github.io.
 
 Built with Vite, React and Tailwind CSS v4, with a button from [Dens-UI](https://dendense.github.io/dens-ui). English by default, with an Indonesian switch.
 

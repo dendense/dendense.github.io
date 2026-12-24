@@ -24,7 +24,7 @@ export const CONTACT = {
 export const mailtoHref = () =>
   `mailto:${CONTACT.email}?subject=${encodeURIComponent(CONTACT.emailSubject)}`
 
-export type ServiceId = "website" | "grafis" | "produk" | "data"
+export type ServiceId = "website" | "grafis" | "produk" | "data" | "film" | "influencer"
 
 export type Service = {
   id: ServiceId
@@ -37,6 +37,8 @@ export const SERVICES: Service[] = [
   { id: "grafis", formValue: "Desain Grafis" },
   { id: "produk", formValue: "Desain Produk" },
   { id: "data", formValue: "Otomasi Pendataan UMKM" },
+  { id: "film", formValue: "AI Filmmaker" },
+  { id: "influencer", formValue: "AI Influencer" },
 ]
 
 export function bookingHref(service?: Service): string {

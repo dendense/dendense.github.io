@@ -51,7 +51,7 @@ const en: Dict = {
   nav: { home: "Home", projects: "Projects", services: "Services", contact: "Contact", label: "Main" },
   tagline: "Creative Developer",
   scan: "Scan to book",
-  meta: { base: "Base", baseValue: "Indonesia / Online", focus: "Focus", status: "On-progress", statusValue: "Idle" },
+  meta: { base: "Base", baseValue: "Bandung / Indonesia", focus: "Focus", status: "On-progress", statusValue: "Idle" },
   projects: {
     title: "Projects",
     intro: "Sites and tools built by Denslab. Each one opens the live version.",
@@ -63,7 +63,7 @@ const en: Dict = {
     l1: "Small business,",
     l2: "big presence,",
     l3: "starting today.",
-    sub: "Denslab helps small businesses with websites, graphic design, product design and tidier business records.",
+    sub: "Denslab helps small businesses with websites, graphic and product design, tidier records, AI films and AI influencers.",
   },
   servicesTitle: "Services",
   services: {
@@ -71,6 +71,8 @@ const en: Dict = {
     grafis: { title: "Graphic design", pitch: "Logos, Instagram feeds, promo posters, menus and banners.", alt: "Example: a promo poster, a sauce label, a logo and an Instagram feed" },
     produk: { title: "Product design", pitch: "Packaging, labels and a product look that is ready for the shelf.", alt: "Example: a chips pouch, a snack box and a sauce jar" },
     data: { title: "Data automation", pitch: "Stock, sales and customer notes move from paper to forms and reports that update themselves.", alt: "Example: a sales sheet with a weekly recap and a best-seller list" },
+    film: { title: "AI filmmaker", pitch: "Short films, product ads and teasers made with AI, from the script to the final cut.", alt: "Example: a coffee shop's short film in a player, its storyboard and a page of the script" },
+    influencer: { title: "AI influencer", pitch: "A virtual face for your brand, with photos and videos that always look like the same person.", alt: "Example: a virtual creator's portrait, her character sheet and her profile on a phone" },
   },
   stageNote: "These pieces were made for fictional businesses to show the kind of work you get. They will be replaced by real client work.",
   process: {
@@ -113,7 +115,7 @@ const id: Dict = {
   nav: { home: "Beranda", projects: "Proyek", services: "Layanan", contact: "Kontak", label: "Utama" },
   tagline: "Creative Developer",
   scan: "Pindai untuk booking",
-  meta: { base: "Lokasi", baseValue: "Indonesia / Online", focus: "Fokus", status: "On-progress", statusValue: "Idle" },
+  meta: { base: "Lokasi", baseValue: "Bandung / Indonesia", focus: "Fokus", status: "On-progress", statusValue: "Idle" },
   projects: {
     title: "Proyek",
     intro: "Situs dan alat yang dibuat Denslab. Masing-masing membuka versi yang sudah tayang.",
@@ -125,7 +127,7 @@ const id: Dict = {
     l1: "Usaha kecil,",
     l2: "tampil besar,",
     l3: "mulai hari ini.",
-    sub: "Denslab bantu UMKM bikin website, desain grafis, desain produk, dan merapikan pendataan usaha.",
+    sub: "Denslab bantu UMKM bikin website, desain grafis dan produk, pendataan yang rapi, film AI, dan influencer AI.",
   },
   servicesTitle: "Layanan",
   services: {
@@ -133,6 +135,8 @@ const id: Dict = {
     grafis: { title: "Desain grafis", pitch: "Logo, feed Instagram, poster promo, sampai menu dan banner.", alt: "Contoh: poster promo, label sambal, logo, dan feed Instagram" },
     produk: { title: "Desain produk", pitch: "Kemasan, label, dan tampilan produk yang siap dipajang di rak.", alt: "Contoh: pouch keripik, kotak camilan, dan stoples sambal" },
     data: { title: "Otomasi pendataan", pitch: "Catatan stok, penjualan, dan pelanggan pindah dari buku ke form dan laporan otomatis.", alt: "Contoh: sheet penjualan dengan rekap mingguan dan daftar produk terlaris" },
+    film: { title: "AI filmmaker", pitch: "Film pendek, iklan produk, dan teaser yang dibuat dengan AI, dari naskah sampai hasil akhir.", alt: "Contoh: film pendek kedai kopi di pemutar video, storyboard, dan selembar naskah" },
+    influencer: { title: "AI influencer", pitch: "Wajah virtual untuk brand kamu, dengan foto dan video yang selalu terlihat sebagai orang yang sama.", alt: "Contoh: potret kreator virtual, lembar karakternya, dan profilnya di HP" },
   },
   stageNote: "Karya ini dibuat untuk usaha fiktif, sebagai gambaran hasil yang kamu dapat. Nantinya diganti dengan karya klien asli.",
   process: {

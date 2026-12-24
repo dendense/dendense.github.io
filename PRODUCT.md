@@ -16,11 +16,11 @@ Owners and staff of Indonesian UMKM (small and medium businesses) and small bran
 
 ## Product Purpose
 
-Denslab offers four services: website development, graphic design, product design, and data-recording automation for UMKM (replacing manual notes and scattered spreadsheets with forms, structured sheets and simple dashboards). The site has four pages: a home page built around one object, projects, services and contact. Every page leads to booking, through a Google Form once its URL is set and by email until then. Success: a visitor understands the offer and submits the form.
+Denslab offers six services: website development, graphic design, product design, data-recording automation for UMKM (replacing manual notes and scattered spreadsheets with forms, structured sheets and simple dashboards), AI filmmaking (short films, product ads and teasers made with AI) and AI influencers (a virtual character that stays the same person across photos and videos). The site has four pages: a home page built around one object, projects, services and contact. Every page leads to booking, through a Google Form once its URL is set and by email until then. Success: a visitor understands the offer and submits the form.
 
 ## Positioning
 
-One small studio covering the whole path a UMKM walks: how it looks (graphic and product design), where it lives online (website), and how it runs day to day (data automation). Pricing is discussed in consultation, not published.
+One small studio covering the whole path a UMKM walks: how it looks (graphic and product design), where it lives online (website), and how it runs day to day (data automation), and how it is seen on screen (AI films and AI influencers). Pricing is discussed in consultation, not published.
 
 ## Operating Context
 

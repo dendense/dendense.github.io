@@ -2,6 +2,8 @@
 /* Regular is Latin only; Japanese is always set in bold, so only that weight carries it */
 @import "@fontsource/line-seed-jp/latin-400.css";
 @import "@fontsource/line-seed-jp/700.css";
+/* Extra bold is for the one word behind the lanyard */
+@import "@fontsource/line-seed-jp/latin-800.css";
 
 /* ==========================================================================
    Three colours. Change them here and the whole site follows.

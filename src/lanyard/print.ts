@@ -107,10 +107,12 @@ export function cardFace(copy: Copy, tall: number): { color: Texture; surface: T
     })
 
     rule(11.3)
-    copy.services.forEach((s, i) => text(s, 1.6, 13.2 + i * 1.5, 0.96, 400, tone(paper)))
+    // the list fills the band between the two rules, however many services there are
+    const pitch = Math.min(1.5, 5.95 / (copy.services.length - 1))
+    copy.services.forEach((s, i) => text(s, 1.6, 15.88 + (i - (copy.services.length - 1) / 2) * pitch, 0.92, 400, tone(paper)))
 
     ctx.save()
-    ctx.translate(18.4 - 5.9, 12.45)
+    ctx.translate(18.4 - 5.9, 13.15)
     ctx.scale(5.9 / 108, 5.9 / 108)
     ctx.translate(-10, -6)
     ctx.fillStyle = tone(paper, true)

@@ -33,7 +33,9 @@ import {
   type Texture,
 } from "three"
 
+import type { Season } from "@/seasons"
 import { brushed, cardFace, softCard, softStrap, strapPrint, weaveNormal, type Copy } from "./print"
+import { createSeasons } from "./seasons"
 
 /*
  * Draws the lanyard. World units are CSS pixels, with the origin in the middle of
@@ -41,7 +43,7 @@ import { brushed, cardFace, softCard, softStrap, strapPrint, weaveNormal, type C
  */
 
 export type Size = { cardW: number; cardH: number; clasp: number; strap: number; link: number }
-export type Pose = { points: { x: number; y: number }[]; links: number; turn: number; pitch: number }
+export type Pose = { points: { x: number; y: number }[]; links: number; turn: number; pitch: number; dt: number; calm: boolean; still: boolean; touch: { u: number; v: number } | null }
 
 const HOLE = 0.055 // hole centre, as a share of card height
 const SAMPLES = 90 // cross-sections along the strap
@@ -213,6 +215,8 @@ export function createScene(el: HTMLCanvasElement) {
   const strapShade = shade(softStrap(), 0.1)
   const cardShade = shade(softCard(28.4), 0.2)
 
+  const seasons = createSeasons(scene, { face: faceMat, edge: edgeMat, strap: strapMat, steel, chrome })
+
   let built: Group | null = null
   let band: Band
   let bandShade: Band
@@ -374,12 +378,19 @@ export function createScene(el: HTMLCanvasElement) {
     wall = mesh(new PlaneGeometry(W * k, (H * (200 * 1.42)) / (200 * 1.42 - 80)), cardShade, built, false) as Mesh
     wall.receiveShadow = false
     wall.renderOrder = -1
+
+    seasons.fit({ root: built, card, clip, W, H, top: H * HOLE, T, strap: size.strap, clasp: L }, view.w, view.h, renderer.getPixelRatio(), size.link * 14 + L * TUCK)
   }
 
   const path = Array.from({ length: SAMPLES }, () => new Vector3())
 
   return {
     paint,
+    wear: (season: Season | null) => seasons.wear(season),
+    /** true while a season still moves on its own */
+    get busy() {
+      return seasons.busy
+    },
     resize(next: Size, w: number, h: number) {
       size = next
       view = { w, h }
@@ -398,7 +409,7 @@ export function createScene(el: HTMLCanvasElement) {
       build()
       if (copy) paint(copy)
     },
-    render({ points, links, turn, pitch }: Pose) {
+    render({ points, links, turn, pitch, dt, calm, still, touch }: Pose) {
       const P = points.map((p) => new Vector2(p.x - view.w / 2, view.h / 2 - p.y))
       const end = P[links]
       const hole = P[links + 1]
@@ -446,9 +457,14 @@ export function createScene(el: HTMLCanvasElement) {
 
       key.target.position.set(hole.x, hole.y - size.cardH * 0.4, 0)
       key.position.set(hole.x - size.cardW * 0.9, hole.y + size.cardH * 0.7, size.cardH * 1.5)
+      seasons.update({ dt, calm, path, hole, tilt, touch })
+      seasons.tint(key.color)
+      // while the card hangs still its shadow does too
+      renderer.shadowMap.autoUpdate = !still
       renderer.render(scene, camera)
     },
     dispose() {
+      seasons.dispose()
       el.removeEventListener("webglcontextrestored", relight)
       scene.environment?.dispose()
       built?.traverse((o) => o instanceof Mesh && o.geometry.dispose())

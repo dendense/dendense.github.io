@@ -5,6 +5,7 @@ import { useLang } from "@/i18n"
 import { JP } from "@/jp"
 import type { Copy } from "@/lanyard/print"
 import type { LanyardScene } from "@/lanyard/scene"
+import type { Season } from "@/seasons"
 
 /*
  * The object in the middle of the home page: a studio card on a lanyard.
@@ -30,14 +31,14 @@ const REST = -0.2 // the card rests a little side on, so its depth shows
 function measure(w: number, h: number) {
   const wide = w >= 1024
   const top = wide ? h * 0.23 : 212
-  const cardH = wide ? Math.min(h * 0.53, w * 0.42) : Math.max(220, Math.min(w * 0.62 * RATIO, h - top - 290, 560))
+  const cardH = wide ? Math.min(h * 0.53, w * 0.42) : Math.max(220, Math.min(w * 0.62 * RATIO, h - top - 308, 560))
   const cardW = cardH / RATIO
   const clasp = cardW * 0.27
   const anchor = { x: w / 2, y: -h * 0.28 }
   return { cardW, cardH, clasp, anchor, link: (top - anchor.y - clasp) / LINKS, arm: cardH * 0.55, strap: cardW * (wide ? 0.15 : 0.12) }
 }
 
-export function Lanyard() {
+export function Lanyard({ season }: { season: Season }) {
   const { t } = useLang()
   const box = useRef<HTMLDivElement>(null)
   const card = useRef<HTMLDivElement>(null)
@@ -163,30 +164,35 @@ export function Lanyard() {
       pitch += pitchSpeed * STEP
     }
 
-    const draw = () => {
+    const draw = (dt = 0) => {
       const { cardW, cardH } = size
       const hole = points[LINKS + 1]
       const weight = points[LINKS + 2]
       // the invisible card that takes the pointer, over the drawn one
       const angle = (Math.atan2(hole.x - weight.x, weight.y - hole.y) * 180) / Math.PI
       card.current!.style.transform = `translate(${(hole.x - cardW / 2).toFixed(1)}px, ${(hole.y - cardH * HOLE).toFixed(1)}px) rotate(${angle.toFixed(2)}deg)`
-      scene?.render({ points, links: LINKS, turn, pitch })
+      const touch = held && { u: held.across / cardW + 0.5, v: 1 - HOLE - held.along / cardH }
+      scene?.render({ points, links: LINKS, turn, pitch, dt, calm, still: still > 30, touch })
     }
 
     const tick = (now: number) => {
-      owed = Math.min(owed + (now - last) / 1000, 0.05)
+      const dt = Math.min((now - last) / 1000, 0.05)
       last = now
-      while (owed >= STEP) {
-        step()
-        owed -= STEP
+      // once the lanyard hangs still, only the season goes on
+      if (still <= 30) {
+        owed = Math.min(owed + dt, 0.05)
+        while (owed >= STEP) {
+          step()
+          owed -= STEP
+        }
       }
-      draw()
+      draw(dt)
       const weight = points[LINKS + 2]
       const moving =
         held || Math.hypot(weight.x - weight.px, weight.y - weight.py) > 0.012 || Math.abs(turnSpeed) + Math.abs(pitchSpeed) > 0.002 || Math.abs(stretch - 1) > 0.0005
       still = moving ? 0 : still + 1
-      // at rest there is nothing to draw, so stop until the next pull
-      frame = still > 30 ? 0 : requestAnimationFrame(tick)
+      // with nothing left to move, stop until the next pull
+      frame = still > 30 && (calm || !scene?.busy) ? 0 : requestAnimationFrame(tick)
     }
 
     const wake = () => {
@@ -259,6 +265,7 @@ export function Lanyard() {
           wake()
         }
         scene.paint(latest.current)
+        scene.wear(season)
         resize.observe(el)
         addEventListener("pointermove", lookAt)
         canvas.current!.addEventListener("webglcontextrestored", wake)
@@ -276,7 +283,7 @@ export function Lanyard() {
       cancelAnimationFrame(frame)
       scene?.dispose()
     }
-  }, [])
+  }, [season])
 
   const print = JSON.stringify(copy)
   useEffect(() => repaint.current(JSON.parse(print) as Copy), [print])
