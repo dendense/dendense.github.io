@@ -12,6 +12,9 @@ export const SERVICE_FIELD_ID = ""
 /** City where in-person meetings are possible. Empty: the FAQ mentions online only. */
 export const CITY = ""
 
+/** The production house behind the work on /vision/. */
+export const CINEMICHI = { name: "Cinemichi Production", href: "https://cinemichi.vercel.app/" }
+
 /** Contact links shown in the footer */
 export const CONTACT = {
   site: "https://dendense.vercel.app/",

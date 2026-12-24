@@ -7,6 +7,8 @@ export type Copy = {
   kana: string
   tagline: string
   services: string[]
+  /** the printed link; the page lays a real one over it */
+  link: string
   handle: string
   scan: string
 }
@@ -122,6 +124,8 @@ export function cardFace(copy: Copy, tall: number): { color: Texture; surface: T
     ctx.restore()
 
     rule(tall - 8.6)
+    text(copy.link, 1.6, tall - 5.65, 1.5, 700, tone(sun))
+    ctx.fillRect(1.6, tall - 5.35, ctx.measureText(copy.link).width, 0.13)
     text(copy.handle, 1.6, tall - 3.15, 1.5, 700, tone(paper))
     text(copy.scan, 1.6, tall - 1.7, 0.85, 400, tone(quiet(76)))
 

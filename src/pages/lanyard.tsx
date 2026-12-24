@@ -25,6 +25,8 @@ const GRAVITY = 3200
 const MAX_SPEED = 34 // px per step, so a hard throw stays on screen
 const RATIO = 1.42 // card height / width
 const HOLE = 0.055 // hole centre, as a share of card height
+/** The word printed above the handle, and the spot it covers, in shares of the card. */
+const LINK = { text: "PROJECTS", hover: "See my Project", href: "/projects/", spot: { left: "4.5%", top: "70%", width: "53%", height: "14%" } }
 const REST = -0.2 // the card rests a little side on, so its depth shows
 
 /** Sizes for the current viewport. `top` is where the card hangs at rest. */
@@ -49,11 +51,14 @@ export function Lanyard({ season }: { season: Season }) {
     kana: JP.name,
     tagline: t.tagline,
     services: SERVICES.map((s) => t.services[s.id].title),
+    link: LINK.text,
     handle: CONTACT.instagramHandle,
     scan: t.scan,
   }
   const latest = useRef(copy)
   latest.current = copy
+  /** the last press pulled the card, so it was not a click on the link */
+  const pulled = useRef(false)
   const grab = useRef<(e: ReactPointerEvent) => void>(() => {})
 
   useEffect(() => {
@@ -72,6 +77,7 @@ export function Lanyard({ season }: { season: Season }) {
     // where the pointer is, from -1 to 1: the card leans towards it a little
     let look = { x: 0, y: 0 }
     let held: { x: number; y: number; along: number; across: number } | null = null
+    let from = { x: 0, y: 0 }
     let frame = 0
     let last = 0
     let owed = 0
@@ -204,6 +210,7 @@ export function Lanyard({ season }: { season: Season }) {
 
     const move = (e: PointerEvent) => {
       if (!held) return
+      if (Math.hypot(e.clientX - from.x, e.clientY - from.y) > 6) pulled.current = true
       const r = el.getBoundingClientRect()
       held.x = e.clientX - r.left
       held.y = e.clientY - r.top
@@ -218,6 +225,8 @@ export function Lanyard({ season }: { season: Season }) {
     grab.current = (e) => {
       if (e.button !== 0) return
       e.preventDefault()
+      pulled.current = false
+      from = { x: e.clientX, y: e.clientY }
       const r = el.getBoundingClientRect()
       const x = e.clientX - r.left
       const y = e.clientY - r.top
@@ -289,14 +298,32 @@ export function Lanyard({ season }: { season: Season }) {
   useEffect(() => repaint.current(JSON.parse(print) as Copy), [print])
 
   return (
-    <div ref={box} aria-hidden className="group pointer-events-none absolute inset-0 z-30 select-none">
-      <canvas ref={canvas} className="absolute inset-0 size-full group-data-still:hidden" />
+    <div ref={box} className="group pointer-events-none absolute inset-0 z-30 select-none">
+      <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full group-data-still:hidden" />
       <img src="/lanyard.webp" alt="" loading="lazy" className="absolute left-1/2 top-0 hidden h-[490px] max-w-none -translate-x-1/2 lg:-top-[24%] lg:h-[109%] group-data-still:block" />
       <div
         ref={card}
         onPointerDown={(e) => grab.current(e)}
         className="pointer-events-auto absolute left-0 top-0 aspect-[1/1.42] w-(--w) origin-[50%_5.5%] cursor-grab touch-none group-data-held:cursor-grabbing"
-      />
+      >
+        {/* lies over the word printed on the card */}
+        <a
+          href={LINK.href}
+          draggable={false}
+          onClick={(e) => pulled.current && e.preventDefault()}
+          style={LINK.spot}
+          className="group/link absolute rounded-[4px] outline-sun! group-data-held:cursor-grabbing group-data-still:hidden"
+        >
+          <span className="sr-only">{LINK.text}</span>
+          {/* a label that slides out over the printed word; sized by the card, away while the card is pulled */}
+          <span
+            aria-hidden
+            className="absolute bottom-[5%] left-[2%] right-0 top-[31%] flex items-center overflow-hidden rounded-[4px] bg-sun pl-[8%] text-[length:calc(var(--w)*0.054)] font-semibold leading-none whitespace-nowrap text-ink transition-[clip-path] duration-[420ms] ease-out-expo [clip-path:inset(0_100%_0_0)] group-hover/link:[clip-path:inset(0)] group-focus-visible/link:[clip-path:inset(0)] group-data-held:[clip-path:inset(0_100%_0_0)]!"
+          >
+            <span className="-translate-x-[12%] transition-transform duration-[520ms] ease-out-expo group-hover/link:translate-x-0 group-focus-visible/link:translate-x-0">{LINK.hover}</span>
+          </span>
+        </a>
+      </div>
     </div>
   )
 }

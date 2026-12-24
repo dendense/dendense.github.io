@@ -6,12 +6,14 @@ export type Lang = "en" | "id"
 type ServiceCopy = { title: string; pitch: string; alt: string }
 
 type Dict = {
-  nav: { home: string; projects: string; services: string; contact: string; label: string }
+  nav: { home: string; projects: string; vision: string; services: string; contact: string; label: string }
   tagline: string
   /** beside the QR code on the lanyard card */
   scan: string
   meta: { base: string; baseValue: string; focus: string; status: string; statusValue: string }
   projects: { title: string; intro: string; open: string }
+  /** intro is followed by the link to Cinemichi Production */
+  vision: { title: string; intro: string; photo: string; video: string; post: string; open: string; more: string }
   langLabel: string
   bookConsult: string
   hero: { l1: string; l2: string; l3: string; sub: string }
@@ -48,14 +50,23 @@ const whereId = (city: string) =>
   `Sebagian besar pekerjaan berjalan online, lewat email, chat, dan video call, jadi kamu bisa di mana saja.${city ? ` Ketemu langsung bisa di ${city}.` : ""}`
 
 const en: Dict = {
-  nav: { home: "Home", projects: "Projects", services: "Services", contact: "Contact", label: "Main" },
+  nav: { home: "Home", projects: "Projects", vision: "Vision", services: "Services", contact: "Contact", label: "Main" },
   tagline: "Creative Developer",
   scan: "Scan to book",
   meta: { base: "Base", baseValue: "Bandung / Indonesia", focus: "Focus", status: "On-progress", statusValue: "Idle" },
   projects: {
     title: "Projects",
-    intro: "Sites and tools built by Denslab. Each one opens the live version.",
+    intro: "Sites and tools built by Denslab. Each one opens the live site, or GitHub for apps you run on your own computer.",
     open: "opens in a new tab",
+  },
+  vision: {
+    title: "Vision",
+    intro: "Photography and videography by",
+    photo: "Photography",
+    video: "Videography",
+    post: "Instagram post",
+    open: "Open on Instagram",
+    more: "More on Instagram",
   },
   langLabel: "Language",
   bookConsult: "Book a consultation",
@@ -112,14 +123,23 @@ const en: Dict = {
 }
 
 const id: Dict = {
-  nav: { home: "Beranda", projects: "Proyek", services: "Layanan", contact: "Kontak", label: "Utama" },
+  nav: { home: "Beranda", projects: "Proyek", vision: "Vision", services: "Layanan", contact: "Kontak", label: "Utama" },
   tagline: "Creative Developer",
   scan: "Pindai untuk booking",
   meta: { base: "Lokasi", baseValue: "Bandung / Indonesia", focus: "Fokus", status: "On-progress", statusValue: "Idle" },
   projects: {
     title: "Proyek",
-    intro: "Situs dan alat yang dibuat Denslab. Masing-masing membuka versi yang sudah tayang.",
+    intro: "Situs dan alat yang dibuat Denslab. Masing-masing membuka situsnya, atau GitHub untuk aplikasi yang dijalankan di komputer sendiri.",
     open: "terbuka di tab baru",
+  },
+  vision: {
+    title: "Vision",
+    intro: "Fotografi dan videografi oleh",
+    photo: "Fotografi",
+    video: "Videografi",
+    post: "Post Instagram",
+    open: "Buka di Instagram",
+    more: "Lainnya di Instagram",
   },
   langLabel: "Bahasa",
   bookConsult: "Booking konsultasi",

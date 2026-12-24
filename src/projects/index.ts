@@ -3,13 +3,15 @@ import chillBg from "./chill-bg.webp"
 import commission from "./commission.webp"
 import densUiPro from "./dens-ui-pro.webp"
 import densUi from "./dens-ui.webp"
+import harness from "./denslab-harness.webp"
 import photo from "./denslab-photo.webp"
+import replay from "./denslab-replay.webp"
 import ihsg from "./ihsg.webp"
 import sakura from "./sakura.webp"
 
 export type Project = { name: string; url: string; image: string; kind: Record<Lang, string>; note: Record<Lang, string> }
 
-/** Shown on /projects/ in this order. Only work that is live and public belongs here. */
+/** Shown on /projects/ in this order. Only public work that is ready to use belongs here: the live site, or the GitHub page of an app people run themselves. */
 export const PROJECTS: Project[] = [
   {
     name: "Commission",
@@ -49,6 +51,26 @@ export const PROJECTS: Project[] = [
     note: {
       en: "The Indonesian stock market by the minute, with a page for each stock.",
       id: "Pasar saham Indonesia per menit, dengan halaman untuk tiap saham.",
+    },
+  },
+  {
+    name: "Denslab Harness",
+    url: "https://github.com/dendense/denslab-harness",
+    image: harness,
+    kind: { en: "AI agent dashboard", id: "Dashboard agent AI" },
+    note: {
+      en: "A team of AI agents shares out your work in a pixel office on your own Mac.",
+      id: "Tim agent AI membagi pekerjaanmu di kantor pixel, langsung di Mac sendiri.",
+    },
+  },
+  {
+    name: "Denslab Replay",
+    url: "https://github.com/dendense/denslab-replay",
+    image: replay,
+    kind: { en: "Trading practice app", id: "Aplikasi latihan trading" },
+    note: {
+      en: "Play gold and Nasdaq charts back bar by bar and practise with simulated orders.",
+      id: "Putar ulang chart emas dan Nasdaq per candle, lalu berlatih dengan order simulasi.",
     },
   },
   {

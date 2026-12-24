@@ -19,12 +19,12 @@ export default defineConfig({
       },
     },
   ],
-  // Four static pages, no client router: each one has a real URL on GitHub Pages.
+  // Static pages, no client router: each one has a real URL on GitHub Pages.
   build: {
     // Keep the many small Japanese font slices as files, so only the ones in use are loaded.
     assetsInlineLimit: 0,
     rollupOptions: {
-      input: ["index.html", "projects/index.html", "services/index.html", "contact/index.html"],
+      input: ["index.html", "projects/index.html", "vision/index.html", "services/index.html", "contact/index.html"],
     },
   },
   resolve: {

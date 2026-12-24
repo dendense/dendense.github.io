@@ -7,11 +7,12 @@ import { useLang, type Lang } from "@/i18n"
 import { JP } from "@/jp"
 import { cn } from "@/lib/utils"
 
-export type PageId = "home" | "projects" | "services" | "contact"
+export type PageId = "home" | "projects" | "vision" | "services" | "contact"
 
 const NAV: { id: PageId; href: string }[] = [
   { id: "home", href: "/" },
   { id: "projects", href: "/projects/" },
+  { id: "vision", href: "/vision/" },
   { id: "services", href: "/services/" },
   { id: "contact", href: "/contact/" },
 ]
@@ -73,7 +74,7 @@ export function Frame({ page, className, children }: { page: PageId; className?:
 }
 
 /** Page title and one line of context, under the frame. */
-export function PageTitle({ title, intro, jp }: { title: ReactNode; intro: string; jp: string[] }) {
+export function PageTitle({ title, intro, jp }: { title: ReactNode; intro: ReactNode; jp: string[] }) {
   return (
     <div className="flex items-start justify-between gap-6 pb-10 pt-14 lg:pb-14 lg:pt-24">
       <div>

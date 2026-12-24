@@ -17,6 +17,7 @@ npm run dev
 |---|---|
 | `/` | `src/pages/home.tsx`; the lanyard in the middle is `src/pages/lanyard.tsx` (movement) and `src/lanyard/` (3D drawing and textures) |
 | `/projects/` | `src/pages/projects.tsx`; entries and screenshots are in `src/projects/` |
+| `/vision/` | `src/pages/vision.tsx`; the Instagram posts it shows are listed in `src/vision/posts.ts` |
 | `/services/` | `src/pages/services.tsx` |
 | `/contact/` | `src/pages/contact.tsx` |
 

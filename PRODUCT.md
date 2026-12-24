@@ -49,7 +49,7 @@ One small studio covering the whole path a UMKM walks: how it looks (graphic and
 
 ## Evidence on Hand
 
-No client list, testimonials, project counts, ratings or prices exist yet; none may be invented. The projects page lists Denslab's own live, public sites. The mockups on the services page are authored in code and labelled as fictional.
+No client list, testimonials, project counts, ratings or prices exist yet; none may be invented. The vision page shows chosen posts from the owner's Instagram (@deny_desu), credited to Cinemichi Production. The projects page lists Denslab's own public work that is ready to use: live sites, and apps people run themselves (linked to GitHub). The mockups on the services page are authored in code and labelled as fictional.
 
 ## Product Principles
 
