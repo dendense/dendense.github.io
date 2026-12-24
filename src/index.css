@@ -1,152 +1,117 @@
 @import "tailwindcss";
-@import "@fontsource-variable/figtree";
-@import "./styles/dens-ui.css";
+/* Regular is Latin only; Japanese is always set in bold, so only that weight carries it */
+@import "@fontsource/line-seed-jp/latin-400.css";
+@import "@fontsource/line-seed-jp/700.css";
 
 /* ==========================================================================
-   Denslab theme layer over Dens-UI.
-   Same token names as Dens-UI/shadcn; values re-tuned to the owner's
-   reference: sun yellow, flame orange, ink, periwinkle on light gray.
+   Three colours. Change them here and the whole site follows.
+     paper  about 60%: the ground
+     ink    about 30%: text, actions, the closing block
+     sun    about 10%: the stage and the one accent
+   Every other tone below is ink mixed into paper, never a fourth hue.
    ========================================================================== */
 
 :root {
-  --radius: 1rem;
-
-  --background: #e3e3e6;
-  --foreground: #17171a;
-  --surface: #f4f4f5;
-  --card: #ffffff;
-  --card-foreground: #17171a;
-  --popover: #ffffff;
-  --popover-foreground: #17171a;
-
-  /* Ink carries actions, the way the reference's black pills do */
-  --brand: #17171a;
-  --brand-foreground: #ffffff;
-  --primary: #17171a;
-  --primary-foreground: #ffffff;
-
-  --secondary: #ebebee;
-  --secondary-foreground: #17171a;
-  --muted: #ededf0;
-  --muted-foreground: #63636b;
-  --accent: #f1f1f3;
-  --accent-foreground: #17171a;
-
-  /* Flame orange is the one hot accent */
-  --highlight: #f2541b;
-  --highlight-foreground: #1d0700;
-
-  /* Periwinkle for soft fills */
-  --soft: #8fb3f5;
-  --soft-foreground: #0d1b3d;
-
-  --border: #e4e4e8;
-  --input: #d6d6dc;
-  --ring: #f2541b;
-
-  /* Denslab-only roles */
+  --paper: #ffffff;
+  --ink: #17171a;
   --sun: #ffdd33;
-  --sun-deep: #f5c400;
-  --sun-foreground: #17171a;
-  --flame: #f2541b;
-  --flame-ink: #2a0b00;
-  --sky: #8fb3f5;
-  --leaf: #8c9a2c;
 
-  /* fictional client brands in the example work, never Denslab UI */
-  --kopi: #5b3a29;
-  --krem: #f3e6d3;
-  --karamel: #c8894b;
-  --chili: #c8281e;
-  --daun: #3f7d3a;
-  --kraft: #b98a5a;
-  --kraft-ink: #2f4f3a;
-
-  --chart-1: #f2541b;
-  --chart-2: #f5c400;
-  --chart-3: #6f96e8;
-  --chart-4: #17171a;
-  --chart-5: #8c9a2c;
-
-  --elevation-panel: 0 1px 2px rgb(23 23 26 / 0.04), 0 12px 30px -16px rgb(23 23 26 / 0.16);
-  --elevation-raised: 0 2px 6px rgb(23 23 26 / 0.06), 0 22px 44px -18px rgb(23 23 26 / 0.3);
+  --ink-soft: color-mix(in srgb, var(--ink) 68%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 14%, var(--paper));
+  --wash: color-mix(in srgb, var(--ink) 5%, var(--paper));
 }
 
 @theme inline {
+  --font-sans: "LINE Seed JP", "Hiragino Sans", "Yu Gothic", ui-sans-serif, system-ui, sans-serif;
+  /* the family has a regular and a bold, nothing between */
+  --font-weight-medium: 400;
+  --font-weight-semibold: 700;
+
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
   --color-sun: var(--sun);
-  --color-sun-deep: var(--sun-deep);
-  --color-sun-foreground: var(--sun-foreground);
-  --color-flame: var(--flame);
-  --color-flame-ink: var(--flame-ink);
-  --color-sky: var(--sky);
-  --color-leaf: var(--leaf);
-  --color-kopi: var(--kopi);
-  --color-krem: var(--krem);
-  --color-karamel: var(--karamel);
-  --color-chili: var(--chili);
-  --color-daun: var(--daun);
-  --color-kraft: var(--kraft);
-  --color-kraft-ink: var(--kraft-ink);
-  --radius-4xl: 2rem;
-  --radius-5xl: 2.25rem;
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-wash: var(--wash);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    caret-color: var(--flame);
+    @apply bg-paper font-sans text-ink antialiased;
+    caret-color: var(--ink);
+    scrollbar-color: var(--ink-soft) transparent;
   }
   ::selection {
     background: var(--sun);
-    color: var(--foreground);
+    color: var(--ink);
   }
   :focus-visible {
-    outline: 2px solid var(--flame);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
+  }
+  .bg-ink :focus-visible {
+    outline-color: var(--sun);
   }
 }
 
-/* Equalizer bars in the hero card */
-@keyframes dl-eq {
-  0%, 100% { transform: scaleY(0.4); }
-  50% { transform: scaleY(1); }
+/* The page's title voice: bold capitals, as on a sign */
+@utility sign {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-wrap: balance;
 }
-.dl-eq > span {
+
+/* Japanese beside the Latin copy */
+@utility jp {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* Japanese set the way a shop sign is: top to bottom, right to left */
+@utility tategaki {
+  writing-mode: vertical-rl;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* Moving between pages keeps the frame still and swaps only the content */
+@view-transition {
+  navigation: auto;
+}
+.vt-brand { view-transition-name: brand; }
+.vt-nav { view-transition-name: nav; }
+
+/* Services: pieces settle onto the stage when a service opens */
+@keyframes dl-settle {
+  from { opacity: 0; transform: translateY(28px) rotate(var(--from, 0deg)); filter: blur(6px); }
+}
+.dl-piece {
+  transform-box: fill-box;
   transform-origin: center;
-  animation: dl-eq 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation: dl-settle 620ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) both;
 }
 
-/* Service swap: the outgoing mockup is gone, the incoming one rises in */
-@keyframes dl-swap-in {
-  from { opacity: 0; transform: translateY(18px) rotate(var(--tilt, 0deg)) scale(0.96); filter: blur(6px); }
-  to { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1); filter: blur(0); }
+/* Projects: the next screenshot wipes over the last one */
+@keyframes dl-wipe {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
 }
-.dl-swap {
-  animation: dl-swap-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes dl-copy-in {
-  from { opacity: 0; transform: translateY(8px); }
-}
-.dl-copy {
-  animation: dl-copy-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Booking ticket: two halves with real notches cut where they meet */
-.dl-ticket-top,
-.dl-ticket-bottom {
-  -webkit-mask:
-    radial-gradient(circle at 0 var(--y), #0000 11px, #000 11.5px) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% var(--y), #0000 11px, #000 11.5px) right / 51% 100% no-repeat;
-  mask:
-    radial-gradient(circle at 0 var(--y), #0000 11px, #000 11.5px) left / 51% 100% no-repeat,
-    radial-gradient(circle at 100% var(--y), #0000 11px, #000 11.5px) right / 51% 100% no-repeat;
-}
-.dl-ticket-top { --y: 100%; }
-.dl-ticket-bottom { --y: 0%; }
+.dl-wipe { animation: dl-wipe 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .dl-eq > span { animation: none; }
-  .dl-swap, .dl-copy { animation: none; }
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
 }

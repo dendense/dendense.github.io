@@ -1,12 +1,10 @@
-import type { LucideIcon } from "lucide-react"
-import { Database, MonitorSmartphone, Package, PenTool } from "lucide-react"
-
 /**
  * Google Form for booking and questions.
  * Paste the form's share link (https://docs.google.com/forms/d/e/.../viewform)
  * here. Optional: SERVICE_FIELD_ID is the "entry.123456" id of a question
  * "Layanan apa?" so each button opens the form with the service pre-filled.
- * While FORM_URL is empty, booking buttons jump to the contact footer.
+ * While FORM_URL is empty, booking buttons open the contact page, which sends
+ * an email instead.
  */
 export const FORM_URL = ""
 export const SERVICE_FIELD_ID = ""
@@ -32,20 +30,17 @@ export type Service = {
   id: ServiceId
   /** value sent to the form */
   formValue: string
-  icon: LucideIcon
-  /** chip fill, from the reference palette */
-  tone: "sun" | "flame" | "ink" | "sky"
 }
 
 export const SERVICES: Service[] = [
-  { id: "website", formValue: "Pembuatan Website", icon: MonitorSmartphone, tone: "sun" },
-  { id: "grafis", formValue: "Desain Grafis", icon: PenTool, tone: "flame" },
-  { id: "produk", formValue: "Desain Produk", icon: Package, tone: "ink" },
-  { id: "data", formValue: "Otomasi Pendataan UMKM", icon: Database, tone: "sky" },
+  { id: "website", formValue: "Pembuatan Website" },
+  { id: "grafis", formValue: "Desain Grafis" },
+  { id: "produk", formValue: "Desain Produk" },
+  { id: "data", formValue: "Otomasi Pendataan UMKM" },
 ]
 
 export function bookingHref(service?: Service): string {
-  if (!FORM_URL) return "#booking"
+  if (!FORM_URL) return service ? `/contact/?service=${service.id}` : "/contact/"
   if (!service || !SERVICE_FIELD_ID) return FORM_URL
   const url = new URL(FORM_URL)
   url.searchParams.set("usp", "pp_url")
@@ -54,3 +49,9 @@ export function bookingHref(service?: Service): string {
 }
 
 export const isExternalForm = () => FORM_URL !== ""
+
+/** Spread onto any link that starts a booking. */
+export function bookingLink(service?: Service) {
+  const href = bookingHref(service)
+  return isExternalForm() ? { href, target: "_blank", rel: "noreferrer" } : { href }
+}
