@@ -12,7 +12,8 @@ type Dict = {
   caption: string
   /** beside the QR code on the lanyard card */
   scan: string
-  meta: { base: string; baseValue: string; focus: string; status: string; statusValue: string }
+  /** facts at the foot of the home page: a few words each, the full list is on Services */
+  meta: { base: string; baseValue: string; focus: string; focusValue: string; status: string; statusValue: string }
   projects: { title: string; intro: string; open: string }
   /** intro is followed by the link to Cinemichi Production */
   vision: { title: string; intro: string; photo: string; video: string; post: string; open: string; watch: string; more: string }
@@ -56,7 +57,7 @@ const en: Dict = {
   tagline: "Creative Developer",
   caption: "I turn ideas\ninto things you\ncan see, hear,\nand feel.",
   scan: "Scan to book",
-  meta: { base: "Base", baseValue: "Bandung / Indonesia", focus: "Focus", status: "On-progress", statusValue: "Idle" },
+  meta: { base: "Base", baseValue: "Bandung / Indonesia", focus: "Focus", focusValue: "Web / Design / Data / AI", status: "On-progress", statusValue: "Idle" },
   projects: {
     title: "Projects",
     intro: "Sites and tools built by Denslab. Each one opens the live site, or GitHub for apps you run on your own computer.",
@@ -131,7 +132,7 @@ const id: Dict = {
   tagline: "Creative Developer",
   caption: "Saya olah ide\nagar bisa dilihat,\ndidengar, dan\ndirasakan.",
   scan: "Pindai untuk booking",
-  meta: { base: "Lokasi", baseValue: "Bandung / Indonesia", focus: "Fokus", status: "On-progress", statusValue: "Idle" },
+  meta: { base: "Lokasi", baseValue: "Bandung / Indonesia", focus: "Fokus", focusValue: "Web / Design / Data / AI", status: "On-progress", statusValue: "Idle" },
   projects: {
     title: "Proyek",
     intro: "Situs dan alat yang dibuat Denslab. Masing-masing membuka situsnya, atau GitHub untuk aplikasi yang dijalankan di komputer sendiri.",

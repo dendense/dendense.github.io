@@ -86,7 +86,7 @@ Quiet tones are ink mixed into paper: `ink-soft` 68%, `line` 14%, `wash` 5%.
 
 ## Typography
 
-LINE Seed JP only, chosen by the owner, in regular and bold. The `sign` utility (bold, capitals, -0.035em, line height 1) sets page titles, headlines and project names. Small capitals at 12 to 15px set the frame: tagline, page list, facts. Running text, service names, steps and questions stay in sentence case.
+LINE Seed JP only, chosen by the owner, in regular and bold. The `sign` utility (bold, capitals, -0.035em, line height 1) sets page titles, headlines and project names. The name top left is the exception: DENS in regular, LAB in extra bold. Small capitals at 12 to 15px set the frame: tagline, page list, facts. Running text, service names, steps and questions stay in sentence case.
 
 ### Japanese layer
 Asked for by the owner in December 2026. All of it lives in `src/jp.ts` and stays the same in English and Indonesian.
@@ -110,7 +110,7 @@ Signs, not pills: 6px on buttons, choices and marks, 10px on the stage and the p
 ## Components
 
 - **Frame** (`src/shell.tsx`): name, page list and EN/ID switch, shared by all pages and held still while pages change.
-- **Backdrop** (`src/pages/home.tsx`): the word PRODUCTION in LINE Seed JP Extra Bold (the only use of that weight), ink at 10%, from margin to margin behind the lanyard. The card hangs in front of it on wide screens; below 1024px it stands just under the card so it stays readable. Decoration only, hidden from screen readers. Home page only.
+- **Backdrop** (`src/pages/home.tsx`): the word PRODUCTION in LINE Seed JP Extra Bold (the weight is used only here and on LAB in the name top left), ink at 10%, from margin to margin behind the lanyard. The card hangs in front of it on wide screens; below 1024px it stands just under the card so it stays readable. Decoration only, hidden from screen readers. Home page only.
 - **Lanyard (signature)** (`src/pages/lanyard.tsx`): an ink studio card on a sun strap, chosen by the owner from a reference. It can be pulled with mouse or finger, follows the hand, and swings back to rest when let go; it swings in once on load. Reduced motion skips the entrance and settles quickly. The card prints the name, a caption about the owner (`caption` in `src/i18n.tsx`), PROJECTS in sun with an underline, the Instagram handle and a QR code to `/contact/`. PROJECTS is a real link to `/projects/` laid over the print: on hover or keyboard focus a sun label, "See my Project", slides out over the word; a click opens the page, a pull from the same spot only moves the card. It is drawn in 3D (`src/lanyard/scene.ts`, Three.js, loaded after the text) with printed textures (`src/lanyard/print.ts`): a woven strap with bound edges and a stitched end that tucks into a brushed steel clip, a chrome swivel, hook and eyelet, and a thick laminated card with rounded, bevelled edges and one streak of light. Metal stays neutral grey; ink, sun and paper must match the page, so no tone mapping. Without WebGL a still picture (`public/lanyard.webp`) hangs there; render it again when the card's text changes.
 - **Seasons** (`src/lanyard/seasons.ts`, shapes and textures in `src/lanyard/season-art.ts`): the lanyard wears the season of the calendar date, by the Japanese year (March spring, June summer, September autumn, December winter; `src/seasons.ts`). Winter freezes it: frost ferns creep in from the card's edges, rime covers strap and metal, icicles and snow gather; a hand on the card melts the frost under it and a hard swing shakes the snow off. Spring opens cherry blossoms on card and strap with petals falling, summer beads the card with water under the moving shade of bamboo, autumn drops maple and ginkgo leaves. The QR code always stays clear. There is no control and no label for it: the date alone decides (the owner's choice). Reduced motion shows the season without anything falling. **Blossom pink, maple red and ice blue belong to these natural things only: they are the one exception to the three colours and never reach the interface.**
 - **Project index** (`/projects/`): rows on the left, one large preview on the right that wipes to the row in hand on hover or focus. Under 1024px each row carries its own screenshot. Entries live in `src/projects/index.ts`.
@@ -122,7 +122,7 @@ Signs, not pills: 6px on buttons, choices and marks, 10px on the stage and the p
 ## Do's and Don'ts
 
 - **Do** show each thing once, on the page it belongs to.
-- **Do** keep the home page to the object and its season, the frame, three facts and one action.
+- **Do** keep the home page to the object and its season, the frame, three facts of a few words each and one action. The full list of services belongs to `/services/`.
 - **Do** list only public projects that are ready to use: a live site, or an app with its GitHub page.
 - **Don't** add cards, pills, icon tiles or a second typeface.
 - **Don't** reach for torii, waves, cherry blossom or red suns. The Japanese accent is typography.

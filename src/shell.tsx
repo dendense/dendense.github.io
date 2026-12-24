@@ -32,11 +32,12 @@ export function Frame({ page, className, children }: { page: PageId; className?:
     >
       <header className="relative z-20 flex items-start justify-between gap-6 lg:contents">
         <div className="vt-brand lg:col-start-1 lg:row-start-1">
-          <a href="/" className="block">
+          <a href="/" className="block w-fit">
             <span className="block max-w-[19ch] text-[12px] font-medium uppercase leading-[1.35] text-current/65 sm:max-w-none sm:text-[14px]">
               {t.tagline}
             </span>
-            <Name className="sign mt-1.5 text-[26px] sm:text-[42px]">Denslab</Name>
+            {/* pulled left by the blank edge of the D, so it lines up with the small lines */}
+            <Name className="sign -ml-[0.068em] mt-1.5 text-[26px] sm:text-[42px]"><span className="font-normal">Dens</span><span className="font-extrabold">lab</span></Name>
             <span aria-hidden lang="ja" className="jp mt-1 block text-[12px] sm:text-[15px]">{JP.name}</span>
           </a>
         </div>

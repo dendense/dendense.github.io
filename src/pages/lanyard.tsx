@@ -33,7 +33,7 @@ const REST = -0.2 // the card rests a little side on, so its depth shows
 function measure(w: number, h: number) {
   const wide = w >= 1024
   const top = wide ? h * 0.23 : 212
-  const cardH = wide ? Math.min(h * 0.53, w * 0.42) : Math.max(220, Math.min(w * 0.62 * RATIO, h - top - 308, 560))
+  const cardH = wide ? Math.min(h * 0.53, w * 0.42) : Math.max(220, Math.min(w * 0.585 * RATIO, h - top - (w < 640 ? 274 : 308), 560))
   const cardW = cardH / RATIO
   const clasp = cardW * 0.27
   const anchor = { x: w / 2, y: -h * 0.28 }

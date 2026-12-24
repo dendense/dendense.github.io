@@ -1,6 +1,5 @@
 import { ArrowRight } from "lucide-react"
 
-import { SERVICES } from "@/config"
 import { useLang } from "@/i18n"
 import { JP } from "@/jp"
 import { Lanyard } from "@/pages/lanyard"
@@ -26,7 +25,7 @@ function Meta({ label, jp, value, className }: { label: string; jp: string; valu
  */
 function Backdrop() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[279px] sm:bottom-[262px] mx-auto max-w-[1760px] select-none px-5 sm:px-8 lg:bottom-auto lg:top-[46.6svh] lg:-translate-y-1/2 lg:px-10">
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-[245px] sm:bottom-[254px] mx-auto max-w-[1760px] select-none px-5 sm:px-8 lg:bottom-auto lg:top-[46.6svh] lg:-translate-y-1/2 lg:px-10">
       <svg viewBox="79 -788 7536 846" className="block w-full fill-ink opacity-10">
         <text fontSize="1000" letterSpacing="-35" className="font-extrabold">
           PRODUCTION
@@ -46,12 +45,12 @@ export function HomePage() {
         <Frame page="home">{null}</Frame>
       </div>
       <main className="relative z-20 mx-auto mt-auto w-full max-w-[1760px] px-5 pb-6 pt-[78vw] text-[13px] font-medium uppercase sm:px-8 sm:pb-8 sm:text-[14px] lg:flex lg:items-end lg:justify-between lg:gap-8 lg:px-10 lg:pt-0">
-        <dl className="grid grid-cols-[max-content_1fr] gap-x-3 gap-y-5 sm:grid-cols-2 sm:gap-x-6 lg:w-[68%] lg:grid-cols-[minmax(max-content,1fr)_minmax(0,2fr)_minmax(max-content,1fr)] lg:gap-8">
+        <dl className="grid grid-cols-[max-content_1fr] gap-x-3 gap-y-5 sm:grid-cols-2 sm:gap-x-6 lg:w-[68%] lg:grid-cols-[repeat(3,minmax(max-content,1fr))] lg:gap-8">
           <Meta label={t.meta.base} jp={JP.meta.base} value={t.meta.baseValue} />
           <Meta
             label={t.meta.focus}
             jp={JP.meta.focus}
-            value={SERVICES.map((s) => t.services[s.id].title.replaceAll(" ", "\u00a0")).join(" / ")}
+            value={t.meta.focusValue}
             className="order-last col-span-2 lg:order-none lg:col-span-1"
           />
           <Meta label={t.meta.status} jp={JP.meta.status} value={t.meta.statusValue} />
