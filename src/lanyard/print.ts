@@ -6,7 +6,8 @@ export type Copy = {
   name: string
   kana: string
   tagline: string
-  services: string[]
+  /** one or two sentences about the owner */
+  caption: string
   /** the printed link; the page lays a real one over it */
   link: string
   handle: string
@@ -109,9 +110,15 @@ export function cardFace(copy: Copy, tall: number): { color: Texture; surface: T
     })
 
     rule(11.3)
-    // the list fills the band between the two rules, however many services there are
-    const pitch = Math.min(1.5, 5.95 / (copy.services.length - 1))
-    copy.services.forEach((s, i) => text(s, 1.6, 15.88 + (i - (copy.services.length - 1) / 2) * pitch, 0.92, 400, tone(paper)))
+    // who the card belongs to, set beside the mark and centred between the two rules
+    ctx.font = `400 1.2px ${FONT}`
+    const lines = copy.caption.split("\n").flatMap((part) =>
+      part.split(" ").reduce<string[]>((done, word) => {
+        const longer = `${done.at(-1)} ${word}`
+        return done.length && ctx.measureText(longer).width <= 10.4 ? [...done.slice(0, -1), longer] : [...done, word]
+      }, [])
+    )
+    lines.forEach((l, i) => text(l, 1.6, 15.97 + (i - (lines.length - 1) / 2) * 1.6, 1.2, 400, tone(paper)))
 
     ctx.save()
     ctx.translate(18.4 - 5.9, 13.15)

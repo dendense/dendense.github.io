@@ -8,12 +8,14 @@ type ServiceCopy = { title: string; pitch: string; alt: string }
 type Dict = {
   nav: { home: string; projects: string; vision: string; services: string; contact: string; label: string }
   tagline: string
+  /** about the owner, on the lanyard card; \n starts a new line */
+  caption: string
   /** beside the QR code on the lanyard card */
   scan: string
   meta: { base: string; baseValue: string; focus: string; status: string; statusValue: string }
   projects: { title: string; intro: string; open: string }
   /** intro is followed by the link to Cinemichi Production */
-  vision: { title: string; intro: string; photo: string; video: string; post: string; open: string; more: string }
+  vision: { title: string; intro: string; photo: string; video: string; post: string; open: string; watch: string; more: string }
   langLabel: string
   bookConsult: string
   hero: { l1: string; l2: string; l3: string; sub: string }
@@ -52,6 +54,7 @@ const whereId = (city: string) =>
 const en: Dict = {
   nav: { home: "Home", projects: "Projects", vision: "Vision", services: "Services", contact: "Contact", label: "Main" },
   tagline: "Creative Developer",
+  caption: "I turn ideas\ninto things you\ncan see, hear,\nand feel.",
   scan: "Scan to book",
   meta: { base: "Base", baseValue: "Bandung / Indonesia", focus: "Focus", status: "On-progress", statusValue: "Idle" },
   projects: {
@@ -66,6 +69,7 @@ const en: Dict = {
     video: "Videography",
     post: "Instagram post",
     open: "Open on Instagram",
+    watch: "Watch on Instagram",
     more: "More on Instagram",
   },
   langLabel: "Language",
@@ -125,6 +129,7 @@ const en: Dict = {
 const id: Dict = {
   nav: { home: "Beranda", projects: "Proyek", vision: "Vision", services: "Layanan", contact: "Kontak", label: "Utama" },
   tagline: "Creative Developer",
+  caption: "Saya olah ide\nagar bisa dilihat,\ndidengar, dan\ndirasakan.",
   scan: "Pindai untuk booking",
   meta: { base: "Lokasi", baseValue: "Bandung / Indonesia", focus: "Fokus", status: "On-progress", statusValue: "Idle" },
   projects: {
@@ -139,6 +144,7 @@ const id: Dict = {
     video: "Videografi",
     post: "Post Instagram",
     open: "Buka di Instagram",
+    watch: "Tonton di Instagram",
     more: "Lainnya di Instagram",
   },
   langLabel: "Bahasa",

@@ -1,6 +1,6 @@
 import { useEffect, useRef, type PointerEvent as ReactPointerEvent } from "react"
 
-import { CONTACT, SERVICES } from "@/config"
+import { CONTACT } from "@/config"
 import { useLang } from "@/i18n"
 import { JP } from "@/jp"
 import type { Copy } from "@/lanyard/print"
@@ -50,7 +50,7 @@ export function Lanyard({ season }: { season: Season }) {
     name: "Denslab",
     kana: JP.name,
     tagline: t.tagline,
-    services: SERVICES.map((s) => t.services[s.id].title),
+    caption: t.caption,
     link: LINK.text,
     handle: CONTACT.instagramHandle,
     scan: t.scan,
